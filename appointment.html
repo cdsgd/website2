@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-HK" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>預約諮詢 | HK Data Limited</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Noto+Sans+HK:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* 共用核心變數 */
+        :root {
+            --primary: #0A192F; --accent: #0070F3; --accent-hover: #0051B3;
+            --bg-body: #F8FAFC; --bg-card: #FFFFFF; --text-main: #0F172A;
+            --text-muted: #64748B; --border-color: #E2E8F0; --input-bg: #F1F5F9;
+            --shadow-lg: 0 10px 25px -3px rgba(0, 0, 0, 0.05);
+            --radius: 16px; --canvas-dot: #94A3B8;
+        }
+        [data-theme="dark"] {
+            --bg-body: #0B0F19; --bg-card: #111827; --text-main: #F8FAFC;
+            --text-muted: #94A3B8; --border-color: #1F2937; --input-bg: #1F2937;
+            --shadow-lg: 0 10px 25px -3px rgba(0, 0, 0, 0.5); --canvas-dot: #475569;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Inter', 'Noto Sans HK', sans-serif; background-color: var(--bg-body); color: var(--text-main); line-height: 1.6; }
+        a { color: inherit; text-decoration: none; }
+        .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+        
+        #network-canvas { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -1; opacity: 0.6; pointer-events: none; }
+
+        header { background-color: rgba(var(--bg-body), 0.85); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border-color); }
+        .nav-container { display: flex; justify-content: space-between; align-items: center; height: 80px; }
+        .logo img { height: 40px; }
+        [data-theme="dark"] .logo img { filter: brightness(0) invert(1); }
+        .back-link { font-weight: 500; color: var(--text-muted); transition: 0.2s; }
+        .back-link:hover { color: var(--accent); }
+
+        /* 預約表單專屬樣式 */
+        .appointment-section { min-height: calc(100vh - 80px); display: flex; align-items: center; justify-content: center; padding: 4rem 20px; }
+        .appointment-wrapper { background-color: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius); padding: 4rem; box-shadow: var(--shadow-lg); width: 100%; max-width: 800px; }
+        
+        .form-header { text-align: center; margin-bottom: 3rem; }
+        .form-header h1 { font-size: 2.5rem; margin-bottom: 0.5rem; }
+        .form-header p { color: var(--text-muted); font-size: 1.1rem; }
+
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2rem; }
+        .form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+        .form-group.full-width { grid-column: 1 / -1; }
+        .form-group label { font-size: 0.9rem; font-weight: 600; color: var(--text-main); }
+        .form-group input, .form-group textarea { padding: 12px 16px; border-radius: 8px; border: 1px solid var(--border-color); background-color: var(--input-bg); color: var(--text-main); font-family: inherit; transition: 0.2s; }
+        .form-group input:focus, .form-group textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(0, 112, 243, 0.1); }
+        
+        .btn-primary { padding: 14px 32px; background-color: var(--accent); color: #fff; border: none; border-radius: 8px; font-weight: 600; font-size: 1.1rem; cursor: pointer; transition: 0.2s; width: 100%; }
+        .btn-primary:hover { background-color: var(--accent-hover); transform: translateY(-2px); }
+
+        #success-message { display: none; text-align: center; padding: 2rem 0; }
+        #success-message .icon { font-size: 4rem; color: #10B981; margin-bottom: 1rem; }
+        #success-message h2 { font-size: 2rem; margin-bottom: 1rem; }
+        #success-message p { color: var(--text-muted); margin-bottom: 2rem; }
+
+        @media (max-width: 768px) { .form-grid { grid-template-columns: 1fr; } .appointment-wrapper { padding: 2rem; } }
+    </style>
+</head>
+<body>
+    <canvas id="network-canvas"></canvas>
+
+    <header>
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <img src="95bcc52c-ee72-44d9-8604-ba6eb6e795be.png" alt="HK Data Logo">
+            </a>
+            <a href="index.html" class="back-link">← 返回首頁 (Back to Home)</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="appointment-section">
+            <div class="appointment-wrapper">
+                
+                <div id="form-container">
+                    <div class="form-header">
+                        <h1>預約諮詢 Make an Appointment</h1>
+                        <p>留下您的聯繫方式，我們的專業團隊將盡快與您聯絡。</p>
+                    </div>
+                    <form id="appointment-form">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>姓名 Full Name</label>
+                                <input type="text" placeholder="Your Name" required>
+                            </div>
+                            <div class="form-group">
+                                <label>公司及職稱 Company / Job Title</label>
+                                <input type="text" placeholder="Company Name & Title">
+                            </div>
+                            <div class="form-group">
+                                <label>工作電郵 Work Email</label>
+                                <input type="email" placeholder="example@company.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label>聯絡電話 Phone Number</label>
+                                <input type="tel" placeholder="+852 XXXX XXXX">
+                            </div>
+                            <div class="form-group full-width">
+                                <label>諮詢內容 How can we help you?</label>
+                                <textarea rows="5" placeholder="請描述您的跨境數據需求..." required></textarea>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-primary">提交預約 Submit Request</button>
+                    </form>
+                </div>
+
+                <div id="success-message">
+                    <div class="icon">✓</div>
+                    <h2>提交成功！</h2>
+                    <p>感謝您的預約，您的需求已安全傳送至我們的系統。我們的顧問將於 24 小時內與您聯繫。</p>
+                    <button onclick="window.location.href='index.html'" class="btn-primary" style="max-width: 250px; margin: 0 auto;">返回首頁</button>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // 處理表單提交的交互邏輯
+        document.getElementById('appointment-form').addEventListener('submit', function(e) {
+            e.preventDefault(); // 阻止頁面重新載入
+            document.getElementById('form-container').style.display = 'none'; // 隱藏表單
+            document.getElementById('success-message').style.display = 'block'; // 顯示成功訊息
+        });
+
+        // 啟動背景 Canvas 動畫 (與首頁相同)
+        const canvas = document.getElementById('network-canvas');
+        const ctx = canvas.getContext('2d');
+        let particlesArray = [];
+        function initCanvas() {
+            canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+            for (let i = 0; i < (canvas.height * canvas.width) / 15000; i++) {
+                particlesArray.push({x: Math.random() * canvas.width, y: Math.random() * canvas.height, dx: (Math.random() * 1) - 0.5, dy: (Math.random() * 1) - 0.5, size: (Math.random() * 2) + 1});
+            }
+        }
+        function draw() {
+            ctx.clearRect(0, 0, innerWidth, innerHeight);
+            particlesArray.forEach(p => {
+                if (p.x > canvas.width || p.x < 0) p.dx = -p.dx;
+                if (p.y > canvas.height || p.y < 0) p.dy = -p.dy;
+                p.x += p.dx; p.y += p.dy;
+                ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2); ctx.fillStyle = '#94A3B8'; ctx.fill();
+            });
+            for (let a = 0; a < particlesArray.length; a++) {
+                for (let b = a; b < particlesArray.length; b++) {
+                    let dist = ((particlesArray[a].x - particlesArray[b].x) ** 2) + ((particlesArray[a].y - particlesArray[b].y) ** 2);
+                    if (dist < 15000) { ctx.strokeStyle = `rgba(148, 163, 184, ${(1 - (dist / 15000)) * 0.5})`; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(particlesArray[a].x, particlesArray[a].y); ctx.lineTo(particlesArray[b].x, particlesArray[b].y); ctx.stroke(); }
+                }
+            }
+            requestAnimationFrame(draw);
+        }
+        window.addEventListener('resize', initCanvas); initCanvas(); draw();
+    </script>
+</body>
+</html>

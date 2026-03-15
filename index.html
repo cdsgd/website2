@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HK Data Limited | Your Secure Data Space</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    
+    <style>
+        .founders-secondary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 2.5rem;
+            margin-top: 4rem;
+        }
+
+        .profile-card {
+            background: var(--bg-secondary, #0A1121);
+            border: 1px solid var(--border-color, #1E293B);
+            border-radius: 16px;
+            padding: 2.5rem 1.5rem;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .profile-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0, 245, 255, 0.15);
+            border-color: var(--accent-cyan, #00F5FF);
+        }
+
+        .profile-photo {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 1.5rem;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid rgba(0, 245, 255, 0.3);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            transition: border-color 0.3s ease;
+            background-color: var(--bg-dark, #02050A); /* 占位背景色 */
+        }
+
+        .profile-card:hover .profile-photo {
+            border-color: var(--accent-cyan, #00F5FF);
+        }
+
+        .profile-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .profile-card:hover .profile-photo img {
+            transform: scale(1.08);
+        }
+
+        .profile-card h4 {
+            font-size: 1.3rem;
+            color: var(--text-primary, #F8FAFC);
+            margin-bottom: 0.5rem;
+        }
+
+        .profile-card p {
+            color: var(--accent-cyan, #00F5FF);
+            font-family: var(--font-mono, 'Roboto Mono', monospace);
+            font-size: 0.95rem;
+            letter-spacing: 0.05em;
+            background: rgba(0, 245, 255, 0.1);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            display: inline-block;
+            margin-top: 0.5rem;
+        }
+        
+        .bio-bilingual { margin-bottom: 1.2rem; }
+        .bio-bilingual p { margin-bottom: 0.5rem; line-height: 1.6; color: var(--text-secondary); }
+        .bio-bilingual strong { color: var(--text-primary); }
+    </style>
+</head>
+
+<body>
+    <canvas id="particle-canvas"></canvas>
+
+    <div class="top-bar">
+        <div class="top-bar-container">
+            <div class="top-bar-left">
+                <span class="top-bar-item">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                    </svg>
+                    +852 9835 0268
+                </span>
+                <span class="top-bar-divider">|</span>
+                <span class="top-bar-item">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                        <polyline points="22,6 12,13 2,6"></polyline>
+                    </svg>
+                    info@hkdata.com
+                </span>
+                <span class="top-bar-divider">|</span>
+                <span class="top-bar-item">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                        <circle cx="12" cy="10" r="3"></circle>
+                    </svg>
+                    HKSTP, Shatin, Hong Kong
+                </span>
+            </div>
+            <div class="top-bar-right">
+                <a href="https://hkdata4cu-datahub.atoms.world/" target="_blank">CU Datahub ↗</a>
+                <a href="https://www.cucoding.com/" target="_blank">CU Coding ↗</a>
+                <a href="https://i6iqe4.atoms.world" target="_blank">Cross-border Health ↗</a>
+            </div>
+        </div>
+    </div>
+
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <img src="assets/logo_long.svg" alt="HK Data Limited Logo" class="logo-img">
+            </a>
+            <button class="menu-toggle" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <nav class="nav-links">
+                <a href="#about" data-i18n="nav_about">About Us</a>
+                <a href="#leadership" data-i18n="nav_leadership">Founder</a>
+                <a href="#news" data-i18n="nav_news">News</a>
+                <a href="appointment.html" data-i18n="nav_appointment">Make an Appointment</a>
+            </nav>
+            <div class="lang-switcher">
+                <button class="lang-btn active" data-lang="en">EN</button>
+                <button class="lang-btn" data-lang="zh-tw">繁中</button>
+                <button class="lang-btn" data-lang="zh-cn">简中</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+
+        <section class="hero fade-up">
+            <div class="hero-content">
+                <h1 class="hero-title" data-i18n="hero_title">Your Secure <span class="text-cyan">Data Space</span></h1>
+                <p class="hero-subtitle" data-i18n="hero_subtitle">安於心，信於行，速於達——跨境數據空間，讓世界觸手可及</p>
+                <div class="hero-cta">
+                    <a href="appointment.html" class="btn-primary" data-i18n="hero_cta_primary">Initialize Mission</a>
+                    <a href="#about" class="btn-text" data-i18n="hero_cta_secondary">View Systems <span class="font-mono">→</span></a>
+                </div>
+                <div class="hero-features">
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                                <path d="M2 17l10 5 10-5"></path>
+                                <path d="M2 12l10 5 10-5"></path>
+                            </svg>
+                        </div>
+                        <span data-i18n="feature_decentralized">Decentralized Architecture</span>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                            </svg>
+                        </div>
+                        <span data-i18n="feature_security">Enhanced Security</span>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M23 20V4"></path>
+                                <path d="M18 9l-5 5-4-4"></path>
+                            </svg>
+                        </div>
+                        <span data-i18n="feature_performance">High Performance</span>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="2" y1="12" x2="22" y2="12"></line>
+                                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                            </svg>
+                        </div>
+                        <span data-i18n="feature_crossborder">Cross-border Data Flow</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="data-node-wrapper">
+                    <div class="central-node font-mono">CORE_</div>
+                    <div class="orbiting-node orbit-1"></div>
+                    <div class="orbiting-node orbit-2"></div>
+                    <div class="orbiting-node orbit-3"></div>
+                    <div class="blockchain-links">
+                        <div class="block-link"></div>
+                        <div class="block-link"></div>
+                        <div class="block-link"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="section">
+            <div class="section-container">
+                <div class="section-header fade-up">
+                    <h2 class="section-title" data-i18n="about_title">About Us 關於我們</h2>
+                </div>
+
+                <div class="about-grid fade-up">
+                    <div class="about-card">
+                        <h3 data-i18n="about_vision">我們的願景</h3>
+                        <p data-i18n="about_vision_text">安於心，信於行，速於達，我們致力打造全球領先的跨境數據空間，讓跨境數據傳輸安全、高效、連接全球、融通各國。為每一個放眼全球的企业、每一位把握时机的个人，构建安全、可信、迅速的数位新生态。让安全、可信、快捷成为跨境数据交互的标配，让每一个人手中拥有世界，让世界真正触手可及。</p>
+                    </div>
+                </div>
+
+                <div class="diagram-container fade-up delay-1">
+                    <div class="diagram-item">
+                        <div class="diagram-icon">01</div>
+                        <div class="diagram-content">
+                            <h4 data-i18n="diagram_1_title">化數據為資產</h4>
+                            <p data-i18n="diagram_1_text">我們是跨境貿易企業的「數據護航者」，讓每一筆跨境交易數據，都在安全可信的平台極速穿梭，全程實現「數據可信、流程快捷」，無論您身處地球哪一個角落，都能依託我們的跨境數據空間，輕鬆對接全球，化數據為資產。</p>
+                        </div>
+                    </div>
+                    <div class="diagram-item">
+                        <div class="diagram-icon">02</div>
+                        <div class="diagram-content">
+                            <h4 data-i18n="diagram_2_title">跨境醫療數據</h4>
+                            <p data-i18n="diagram_2_text">我們構建一個安全可信的跨境醫療數據平台，讓各地醫院快捷共用醫療保險理賠等關鍵資訊，借助隱私計算技術，打通跨境醫保理賠通道，零墊支、一鍵通，徹底解決墊資繁瑣、理賠週期長的難題，輕鬆就醫。</p>
+                        </div>
+                    </div>
+                    <div class="diagram-item">
+                        <div class="diagram-icon">03</div>
+                        <div class="diagram-content">
+                            <h4 data-i18n="diagram_3_title">醫藥研發共用</h4>
+                            <p data-i18n="diagram_3_text">我們要成為全球醫藥研發的「數據加速器」，讓臨床試驗數據、藥物研發成果在安全可信的環境中快捷流通。各國研發團隊能依託平台共用數據，大幅縮短新藥研發週期，減低先進醫療產品生產成本，造福危疾患者，讓生命更有尊嚴。</p>
+                        </div>
+                    </div>
+                    <div class="diagram-item">
+                        <div class="diagram-icon">04</div>
+                        <div class="diagram-content">
+                            <h4 data-i18n="diagram_4_title">金融服務領域</h4>
+                            <p data-i18n="diagram_4_text">我們立志成為跨境金融機構的「信任橋樑」。借助網絡編碼(Network Coding)演算法加密數據、傳輸nCloud數據切片存儲等前沿技術，為跨境支付、跨境信貸、跨境保險等金融業務築牢安全防線，让金融数据在跨境传输时全程可追溯、不可篡改。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="leadership" class="section bg-light">
+            <div class="section-container">
+                <div class="section-header fade-up">
+                    <h2 class="section-title">Founders & Advisors</h2>
+                    <p class="section-lead">Meet the team behind our internationally recognized core blockchain technology and innovation.</p>
+                </div>
+                
+                <div class="leadership-grid">
+                    <div class="team-member team-member-featured fade-up">
+                        <div class="member-photo" style="border-radius: 50%; overflow: hidden;">
+                            <img src="assets/图片1.jpg" alt="Mr. Aldous Ng 吳國聲先生" class="member-photo-img" style="width: 100%; height: 100%; object-fit: cover;">
+                        </div>
+                        <div class="member-info">
+                            <h3 class="name">
+                                吳國聲先生 / <span class="text-cyan font-mono text-large">Mr. Aldous Ng</span>
+                            </h3>
+                            <p class="roles" style="color: var(--accent-cyan); font-family: var(--font-mono); margin-bottom: 1.5rem;">
+                                > Co-founder and CEO <br>
+                                > Founder & CEO, CU Coding Ltd.<br>
+                                > 2019 Outstanding Alumnus, Shaw College, CUHK
+                            </p>
+
+                            <div class="bio-bilingual">
+                                <p><strong>吴国声</strong> 是香港跨境可信数据空间的先行者及领导者。2024年，创办香港数据有限公司，提供安全合规的跨境医疗保险数据空间平台，实现“一键通、零垫支”医疗及理赔。2019年，伙拍香港中文大学教授团队创立中大编码有限公司，其核心技术“网络编码”（Network Coding）是国际公认最前沿、安全的传输技术。</p>
+                                <p><strong>Aldous Ng</strong> is a pioneer in Hong Kong's Trusted Cross-border Data Space. In 2024, he founded Hong Kong Data Limited to establish a secure cross-border medical data platform. In 2019, he co-founded CU Coding Limited with CUHK professors; its core Network Coding technology is internationally recognized as cutting-edge for data transmission.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="founders-secondary-grid">
+                    <div class="profile-card fade-up delay-1">
+                        <div class="profile-photo">
+                            <img src="assets/图片2.jpg" alt="Prof. Irwin King">
+                        </div>
+                        <h4>Prof. Irwin King</h4>
+                        <p>Co-founder</p>
+                    </div>
+
+                    <div class="profile-card fade-up delay-1">
+                        <div class="profile-photo">
+                            <img src="assets/图片3.jpg" alt="Prof. PC Ching">
+                        </div>
+                        <h4>Prof. PC Ching</h4>
+                        <p>Co-founder</p>
+                    </div>
+
+                    <div class="profile-card fade-up delay-2">
+                        <div class="profile-photo">
+                            <img src="assets/图片4.jpg" alt="Prof. Fung Hong">
+                        </div>
+                        <h4>Prof. Fung Hong</h4>
+                        <p>Founding Advisor</p>
+                    </div>
+
+                    <div class="profile-card fade-up delay-2">
+                        <div class="profile-photo">
+                            <img src="assets/图片6.png" alt="Prof. Justin Wu">
+                        </div>
+                        <h4>Prof. Justin Wu</h4>
+                        <p>Advisor</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="news" class="section">
+            <div class="section-container">
+                <div class="section-split">
+                    <div class="news-side fade-up">
+                        <h2 class="section-title" data-i18n="news_title">Network Updates</h2>
+                        <ul class="news-list">
+                            <li>
+                                <span class="news-date" data-i18n="news_date_1">System Log - New Release</span>
+                                <a href="#" data-i18n="news_item_1">HK Data Ltd launches new blockchain cross-border data platform ↗</a>
+                            </li>
+                            <li>
+                                <span class="news-date" data-i18n="news_date_2">System Log - Award</span>
+                                <a href="#" data-i18n="news_item_2">Recognized for Excellence in Data Security 2024 ↗</a>
+                            </li>
+                            <li>
+                                <span class="news-date" data-i18n="news_date_3">System Log - Analytics</span>
+                                <a href="#" data-i18n="news_item_3">Read what our enterprise partners say about the infrastructure ↗</a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="partners-side fade-up delay-1">
+                        <h2 class="section-title" data-i18n="partners_title">Verified Nodes</h2>
+                        <p class="section-lead" data-i18n="partners_lead">Our trusted partners in the blockchain ecosystem</p>
+                        <div class="partners-grid">
+                            <div class="partner-card">
+                                <div class="partner-logo">
+                                    <img src="assets/logo_partners.png" alt="Partner Logo" class="partners-img">
+                                </div>
+                                <div class="partner-info">
+                                    <h4 data-i18n="partner_1_name">CU Datahub</h4>
+                                </div>
+                            </div>
+                            <div class="partner-card">
+                                <div class="partner-logo">
+                                    <img src="assets/logo_partners.png" alt="Partner Logo" class="partners-img">
+                                </div>
+                                <div class="partner-info">
+                                    <h4 data-i18n="partner_2_name">CU Coding</h4>
+                                </div>
+                            </div>
+                            <div class="partner-card">
+                                <div class="partner-logo">
+                                    <img src="assets/logo_partners.png" alt="Partner Logo" class="partners-img">
+                                </div>
+                                <div class="partner-info">
+                                    <h4 data-i18n="partner_3_name">Cross-border Health</h4>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        </main>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <h2 data-i18n="footer_brand">Hong Kong Data Ltd<br><span class="text-cyan" data-i18n="footer_brand_cn">香港數據有限公司</span></h2>
+                    <div class="footer-address">
+                        <p><strong>Email Address:</strong><br>info@hkdata.com</p>
+                        <p><strong data-i18n="footer_address_hk">Hong Kong Office:</strong><br><span data-i18n="footer_address_hk_detail">Units 108-110, 1/F, Building 8W, HKSTP,
+                            Shatin, Hong Kong</span><br><span data-i18n="footer_address_hk_detail_cn">香港沙田科學園科技大道西8W號樓1樓108-110室</span></p>
+                        <p><strong data-i18n="footer_address_sz">Shenzhen Office:</strong><br><span data-i18n="footer_address_sz_detail">Unit 233, Building A, Shenzhen Branch of Hong
+                            Kong Science Park, Futian Free Trade Zone, Shenzhen</span><br><span data-i18n="footer_address_sz_detail_cn">深圳市福田區香港科學園深圳分園A棟233</span></p>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <div class="link-col">
+                        <h4 data-i18n="footer_explore">Explore</h4>
+                        <a href="#about" data-i18n="nav_about">About Us</a>
+                        <a href="#leadership" data-i18n="nav_leadership">Founder</a>
+                        <a href="#news" data-i18n="nav_news">News & Awards</a>
+                    </div>
+                    <div class="link-col">
+                        <h4 data-i18n="footer_portals">Portals</h4>
+                        <a href="https://hkdata4cu-datahub.atoms.world/" target="_blank" class="footer-ext-link" data-i18n="footer_cu_datahub">CU
+                            Datahub (中大數據) <span class="font-mono">↗</span></a>
+                        <a href="https://www.cucoding.com/" target="_blank" class="footer-ext-link" data-i18n="footer_cu_coding">CU Coding (中大編碼)
+                            <span class="font-mono">↗</span></a>
+                        <a href="https://i6iqe4.atoms.world" target="_blank" class="footer-ext-link" data-i18n="footer_crossborder_health">Cross-border Health
+                            Insurance <span class="font-mono">↗</span></a>
+                    </div>
+                    <div class="link-col">
+                        <h4 data-i18n="footer_connect">Connect</h4>
+                        <a href="#" data-i18n="footer_contact">Contact/Support</a>
+                        <a href="#" data-i18n="footer_linkedin">LinkedIn</a>
+                        <a href="#" data-i18n="footer_twitter">Twitter/X</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p data-i18n="footer_copyright">&copy; 2024 Hong Kong Data Limited. Verified Network.</p>
+                <div class="legal-links">
+                    <a href="#" data-i18n="footer_privacy">Privacy Protocol</a>
+                    <a href="#" data-i18n="footer_terms">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
